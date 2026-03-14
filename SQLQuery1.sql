@@ -1,0 +1,20 @@
+﻿CREATE TABLE [dbo].[OrderDetails1] (
+    [Order_id]     INT        IDENTITY (1001, 1) NOT NULL,
+    [UserID]       INT        NULL,
+    [Product1ID]   INT        NULL,
+    [Product2ID]   INT        NULL,
+    [Product3ID]   INT        NULL,
+    [Product4ID]   INT        NULL,
+    [Order_Amount] FLOAT (53) NULL,
+    [Order_date]   DATE       NULL,
+    [Quantity1]    INT        NULL,
+    [Quantity2]    INT        NULL,
+    [Quantity3]    INT        NULL,
+    [Quantity4]    INT        NULL,
+    PRIMARY KEY CLUSTERED ([Order_id] ASC),
+    CONSTRAINT [FK_OrderDetails1_ToTable] FOREIGN KEY ([UserID]) REFERENCES [dbo].[UserDetail] ([User_id]),
+    CONSTRAINT [FK_OrderDetails1_ToTable_1] FOREIGN KEY ([Product1ID]) REFERENCES [dbo].[Product] ([Product_id]),
+    CONSTRAINT [FK_OrderDetails1_ToTable_2] FOREIGN KEY ([Product2ID]) REFERENCES [dbo].[Product] ([Product_id]),
+    CONSTRAINT [FK_OrderDetails1_ToTable_3] FOREIGN KEY ([Product3ID]) REFERENCES [dbo].[Product] ([Product_id]),
+    CONSTRAINT [FK_OrderDetails1_ToTable_4] FOREIGN KEY ([Product4ID]) REFERENCES [dbo].[Product] ([Product_id])
+);

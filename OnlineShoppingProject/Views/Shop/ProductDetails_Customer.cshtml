@@ -1,0 +1,174 @@
+﻿@model OnlineShoppingProject.Product
+
+@{
+    ViewBag.Title = "ProductDetails_Customer";
+    Layout = "~/Views/Shared/CustomerLayout.cshtml";
+}
+<head>
+    <style>
+        div.stars {
+            width: 270px;
+            display: inline-block;
+        }
+
+
+
+
+
+        input.star {
+            display: none;
+        }
+
+
+
+
+
+        label.star {
+            float: right;
+            padding: 10px;
+            font-size: 36px;
+            color: #444;
+            transition: all .2s;
+        }
+
+
+
+
+
+        input.star:checked ~ label.star:before {
+            content: '\f005';
+            color: #FD4;
+            transition: all .25s;
+        }
+
+
+
+
+
+        input.star-5:checked ~ label.star:before {
+            color: #FE7;
+            text-shadow: 0 0 20px #952;
+        }
+
+
+
+
+
+        input.star-1:checked ~ label.star:before {
+            color: #F62;
+        }
+
+
+
+
+
+
+
+
+        label.star:before {
+            content: '\f006';
+            font-family: FontAwesome;
+        }
+
+
+
+        .ratings {
+            color: gold;
+            font-size: 20px;
+        }
+
+
+
+        .star9 {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div style="box-shadow: 0 0 0.5rem hsl(300, 40%, 5%);background-color:lightblue;">
+        <table  style="background-color:lightblue;border-collapse:collapse;border:none;margin:0;padding:0">
+            <tr>
+                <td style="background-color:lightblue">
+                    <img src="@Url.Content(Model.Image_Path)" style="height: 300px; width: 330px;" />
+                    <br /><br />
+                    @*<center>@Html.ActionLink("ADD TO CART", "AddToCart", "Guest", null, new { id = @Model.Product_id, @class = "btn1 btn-outline-dark", style = "width:200px;height:45px;background-color:tomato;color:whitesmoke;text-decoration: none; font-size:large" })</center>*@
+                    <form action="@Url.Action("AddToCart", "Shop")" method="post">
+                        @Html.Hidden("productId", Model.Product_id)
+                        <center>
+                            <input type="submit" value="ADD TO CART" style="height:50px;width:192px;background-color:tomato; color:white;border:none;" />
+                            <br /><br />
+                            @if (TempData["AddToCartMsg"] != null)
+                            {
+                                <div class="alert alert-success">
+                                    <a href="#" class="close" data-dismiss="alert" aria-label="close" onclick="window.location.href = document.referrer;">&times;</a>
+                                    <strong>@TempData["AddToCartMsg"]</strong>
+                                </div>
+
+                            }
+                        </center>
+
+                    </form>
+                    <br />
+                </td>
+                <td  style="padding-left:30px;background-color:lightblue">
+                    <dl class="dl-horizontal">
+                        <dd>
+                            <b style="color:darkgrey;">@Html.DisplayFor(model => model.Brand_Name)</b>
+                        </dd>
+                        <dd>
+                            @Html.DisplayFor(model => model.Product_Name)
+                        </dd>
+                        <dd>
+                            <b style="color: limegreen">Special price</b>
+                        </dd>
+                        <dd>
+                            @if (Model.Price > 0)
+                            {
+                                int mrp = (int)Convert.ToDouble(Model.Price * 100 / (100 - Model.Discount)); ;
+                                string strMRP = String.Format("{0:#,##,###}", mrp);
+                                string price = String.Format("{0:#,##,###}", Model.Price);
+                                <b style="font-size:30px">&#x20b9;@price</b>
+                                <strike>&#x20b9;@strMRP</strike>
+                                <b style="color:limegreen">@Html.DisplayFor(model => model.Discount)% off</b>
+                            }
+                        </dd>
+                        <dd>
+                            <b style="font-size: 20px">Product Details</b>
+                        </dd>
+                        <dd>
+                            @Html.DisplayFor(model => model.Product_Desc)
+                        </dd>
+
+                    </dl>
+                </td>
+            </tr>
+        </table>
+
+    </div>
+    <br/>
+    <div>
+        @if (Model.Reviews.Any())
+        {
+            foreach (var rating in Model.Reviews)
+            {
+                <p>
+                    @rating.UserDetail.User_Name<br />
+                    <div class="ratings">
+                        @for (int i = 1; i <= rating.Rating; i++)
+                        {
+                            <span class="star9">&#9733;</span>
+                        }
+                    </div>
+                    Review: @rating.comments<br />
+                    Date: @rating.Date<br />
+                </p>
+            }
+        }
+        else
+        {
+            <p>No reviews available for this product.</p>
+        }
+    </div>
+
+    <br />
+</body>

@@ -1,0 +1,686 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="FlipkartModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Cart1">
+          <Key>
+            <PropertyRef Name="cart1_id" />
+          </Key>
+          <Property Name="cart1_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="prodName" Type="varchar" MaxLength="50" />
+          <Property Name="prodDesc" Type="varchar" MaxLength="500" />
+          <Property Name="imagepath" Type="varchar" MaxLength="1000" />
+          <Property Name="unit" Type="float" />
+          <Property Name="discount" Type="float" />
+          <Property Name="qty" Type="int" />
+          <Property Name="bill" Type="int" />
+          <Property Name="userid" Type="int" />
+          <Property Name="prodid" Type="int" />
+        </EntityType>
+        <EntityType Name="Category">
+          <Key>
+            <PropertyRef Name="Category_id" />
+          </Key>
+          <Property Name="Category_id" Type="int" Nullable="false" />
+          <Property Name="Category_Name" Type="varchar" MaxLength="50" />
+          <Property Name="Category_Desc" Type="varchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="OrderDetails1">
+          <Key>
+            <PropertyRef Name="Order_id" />
+          </Key>
+          <Property Name="Order_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserID" Type="int" />
+          <Property Name="Product1ID" Type="int" />
+          <Property Name="Product2ID" Type="int" />
+          <Property Name="Product3ID" Type="int" />
+          <Property Name="Product4ID" Type="int" />
+          <Property Name="Order_Amount" Type="float" />
+          <Property Name="Order_date" Type="date" />
+          <Property Name="Quantity1" Type="int" />
+          <Property Name="Quantity2" Type="int" />
+          <Property Name="Quantity3" Type="int" />
+          <Property Name="Quantity4" Type="int" />
+        </EntityType>
+        <EntityType Name="Product">
+          <Key>
+            <PropertyRef Name="Product_id" />
+          </Key>
+          <Property Name="Product_id" Type="int" Nullable="false" />
+          <Property Name="Sub_Category_ID" Type="int" />
+          <Property Name="Brand_Name" Type="varchar" MaxLength="50" />
+          <Property Name="Product_Name" Type="varchar" MaxLength="50" />
+          <Property Name="Product_Desc" Type="varchar" MaxLength="500" />
+          <Property Name="Image_Path" Type="varchar" MaxLength="1000" />
+          <Property Name="Available_Qty " Type="int" />
+          <Property Name="Discount" Type="float" />
+          <Property Name="Price" Type="float" />
+        </EntityType>
+        <EntityType Name="Review">
+          <Key>
+            <PropertyRef Name="comment_id" />
+          </Key>
+          <Property Name="comment_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="comments" Type="varchar" MaxLength="1000" />
+          <Property Name="CustID" Type="int" />
+          <Property Name="ProdID" Type="int" />
+          <Property Name="Rating" Type="int" />
+          <Property Name="Date" Type="datetime" />
+        </EntityType>
+        <EntityType Name="SubCategory">
+          <Key>
+            <PropertyRef Name="Sub_Category_id" />
+          </Key>
+          <Property Name="Sub_Category_id" Type="int" Nullable="false" />
+          <Property Name="Category_ID" Type="int" />
+          <Property Name="Sub_Category_Name" Type="varchar" MaxLength="50" />
+          <Property Name="Sub_Category_Desc" Type="varchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="UserDetail">
+          <Key>
+            <PropertyRef Name="User_id" />
+          </Key>
+          <Property Name="User_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="User_Name" Type="varchar" MaxLength="50" />
+          <Property Name="Password" Type="varchar" MaxLength="50" />
+          <Property Name="Confirm_pwd" Type="varchar" MaxLength="50" />
+          <Property Name="Email" Type="varchar" MaxLength="50" />
+          <Property Name="Address" Type="varchar" MaxLength="500" />
+          <Property Name="Contact_no" Type="bigint" />
+          <Property Name="Role" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <Association Name="FK_Cart1_ToTable">
+          <End Role="Product" Type="Self.Product" Multiplicity="0..1" />
+          <End Role="Cart1" Type="Self.Cart1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="Product_id" />
+            </Principal>
+            <Dependent Role="Cart1">
+              <PropertyRef Name="prodid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderDetails1_ToTable">
+          <End Role="UserDetail" Type="Self.UserDetail" Multiplicity="0..1" />
+          <End Role="OrderDetails1" Type="Self.OrderDetails1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserDetail">
+              <PropertyRef Name="User_id" />
+            </Principal>
+            <Dependent Role="OrderDetails1">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderDetails1_ToTable_1">
+          <End Role="Product" Type="Self.Product" Multiplicity="0..1" />
+          <End Role="OrderDetails1" Type="Self.OrderDetails1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="Product_id" />
+            </Principal>
+            <Dependent Role="OrderDetails1">
+              <PropertyRef Name="Product1ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderDetails1_ToTable_2">
+          <End Role="Product" Type="Self.Product" Multiplicity="0..1" />
+          <End Role="OrderDetails1" Type="Self.OrderDetails1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="Product_id" />
+            </Principal>
+            <Dependent Role="OrderDetails1">
+              <PropertyRef Name="Product2ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderDetails1_ToTable_3">
+          <End Role="Product" Type="Self.Product" Multiplicity="0..1" />
+          <End Role="OrderDetails1" Type="Self.OrderDetails1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="Product_id" />
+            </Principal>
+            <Dependent Role="OrderDetails1">
+              <PropertyRef Name="Product3ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderDetails1_ToTable_4">
+          <End Role="Product" Type="Self.Product" Multiplicity="0..1" />
+          <End Role="OrderDetails1" Type="Self.OrderDetails1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="Product_id" />
+            </Principal>
+            <Dependent Role="OrderDetails1">
+              <PropertyRef Name="Product4ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Product_ToTable">
+          <End Role="SubCategory" Type="Self.SubCategory" Multiplicity="0..1" />
+          <End Role="Product" Type="Self.Product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SubCategory">
+              <PropertyRef Name="Sub_Category_id" />
+            </Principal>
+            <Dependent Role="Product">
+              <PropertyRef Name="Sub_Category_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Review_ToTable">
+          <End Role="UserDetail" Type="Self.UserDetail" Multiplicity="0..1" />
+          <End Role="Review" Type="Self.Review" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserDetail">
+              <PropertyRef Name="User_id" />
+            </Principal>
+            <Dependent Role="Review">
+              <PropertyRef Name="CustID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Review_ToTable_1">
+          <End Role="Product" Type="Self.Product" Multiplicity="0..1" />
+          <End Role="Review" Type="Self.Review" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="Product_id" />
+            </Principal>
+            <Dependent Role="Review">
+              <PropertyRef Name="ProdID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Table_ToTable">
+          <End Role="Category" Type="Self.Category" Multiplicity="0..1" />
+          <End Role="SubCategory" Type="Self.SubCategory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Category">
+              <PropertyRef Name="Category_id" />
+            </Principal>
+            <Dependent Role="SubCategory">
+              <PropertyRef Name="Category_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="Search" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Name" Type="varchar" Mode="In" />
+        </Function>
+        <EntityContainer Name="FlipkartModelStoreContainer">
+          <EntitySet Name="Cart1" EntityType="Self.Cart1" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Category" EntityType="Self.Category" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OrderDetails1" EntityType="Self.OrderDetails1" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Product" EntityType="Self.Product" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Review" EntityType="Self.Review" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SubCategory" EntityType="Self.SubCategory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UserDetail" EntityType="Self.UserDetail" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Cart1_ToTable" Association="Self.FK_Cart1_ToTable">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="Cart1" EntitySet="Cart1" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderDetails1_ToTable" Association="Self.FK_OrderDetails1_ToTable">
+            <End Role="UserDetail" EntitySet="UserDetail" />
+            <End Role="OrderDetails1" EntitySet="OrderDetails1" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderDetails1_ToTable_1" Association="Self.FK_OrderDetails1_ToTable_1">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="OrderDetails1" EntitySet="OrderDetails1" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderDetails1_ToTable_2" Association="Self.FK_OrderDetails1_ToTable_2">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="OrderDetails1" EntitySet="OrderDetails1" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderDetails1_ToTable_3" Association="Self.FK_OrderDetails1_ToTable_3">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="OrderDetails1" EntitySet="OrderDetails1" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderDetails1_ToTable_4" Association="Self.FK_OrderDetails1_ToTable_4">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="OrderDetails1" EntitySet="OrderDetails1" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Product_ToTable" Association="Self.FK_Product_ToTable">
+            <End Role="SubCategory" EntitySet="SubCategory" />
+            <End Role="Product" EntitySet="Product" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Review_ToTable" Association="Self.FK_Review_ToTable">
+            <End Role="UserDetail" EntitySet="UserDetail" />
+            <End Role="Review" EntitySet="Review" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Review_ToTable_1" Association="Self.FK_Review_ToTable_1">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="Review" EntitySet="Review" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Table_ToTable" Association="Self.FK_Table_ToTable">
+            <End Role="Category" EntitySet="Category" />
+            <End Role="SubCategory" EntitySet="SubCategory" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="FlipkartModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Cart1">
+          <Key>
+            <PropertyRef Name="cart1_id" />
+          </Key>
+          <Property Name="cart1_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="prodName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="prodDesc" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="imagepath" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="unit" Type="Double" />
+          <Property Name="discount" Type="Double" />
+          <Property Name="qty" Type="Int32" />
+          <Property Name="bill" Type="Int32" />
+          <Property Name="userid" Type="Int32" />
+          <Property Name="prodid" Type="Int32" />
+          <NavigationProperty Name="Product" Relationship="Self.FK_Cart1_ToTable" FromRole="Cart1" ToRole="Product" />
+        </EntityType>
+        <EntityType Name="Category">
+          <Key>
+            <PropertyRef Name="Category_id" />
+          </Key>
+          <Property Name="Category_id" Type="Int32" Nullable="false" />
+          <Property Name="Category_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Category_Desc" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="SubCategories" Relationship="Self.FK_Table_ToTable" FromRole="Category" ToRole="SubCategory" />
+        </EntityType>
+        <EntityType Name="OrderDetails1">
+          <Key>
+            <PropertyRef Name="Order_id" />
+          </Key>
+          <Property Name="Order_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserID" Type="Int32" />
+          <Property Name="Product1ID" Type="Int32" />
+          <Property Name="Product2ID" Type="Int32" />
+          <Property Name="Product3ID" Type="Int32" />
+          <Property Name="Product4ID" Type="Int32" />
+          <Property Name="Order_Amount" Type="Double" />
+          <Property Name="Order_date" Type="DateTime" Precision="0" />
+          <Property Name="Quantity1" Type="Int32" />
+          <Property Name="Quantity2" Type="Int32" />
+          <Property Name="Quantity3" Type="Int32" />
+          <Property Name="Quantity4" Type="Int32" />
+          <NavigationProperty Name="UserDetail" Relationship="Self.FK_OrderDetails1_ToTable" FromRole="OrderDetails1" ToRole="UserDetail" />
+          <NavigationProperty Name="Product" Relationship="Self.FK_OrderDetails1_ToTable_1" FromRole="OrderDetails1" ToRole="Product" />
+          <NavigationProperty Name="Product1" Relationship="Self.FK_OrderDetails1_ToTable_2" FromRole="OrderDetails1" ToRole="Product" />
+          <NavigationProperty Name="Product2" Relationship="Self.FK_OrderDetails1_ToTable_3" FromRole="OrderDetails1" ToRole="Product" />
+          <NavigationProperty Name="Product3" Relationship="Self.FK_OrderDetails1_ToTable_4" FromRole="OrderDetails1" ToRole="Product" />
+        </EntityType>
+        <EntityType Name="Product">
+          <Key>
+            <PropertyRef Name="Product_id" />
+          </Key>
+          <Property Name="Product_id" Type="Int32" Nullable="false" />
+          <Property Name="Sub_Category_ID" Type="Int32" />
+          <Property Name="Brand_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Product_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Product_Desc" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Image_Path" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="Available_Qty" Type="Int32" />
+          <Property Name="Discount" Type="Double" />
+          <Property Name="Price" Type="Double" />
+          <NavigationProperty Name="Cart1" Relationship="Self.FK_Cart1_ToTable" FromRole="Product" ToRole="Cart1" />
+          <NavigationProperty Name="OrderDetails1" Relationship="Self.FK_OrderDetails1_ToTable_1" FromRole="Product" ToRole="OrderDetails1" />
+          <NavigationProperty Name="OrderDetails11" Relationship="Self.FK_OrderDetails1_ToTable_2" FromRole="Product" ToRole="OrderDetails1" />
+          <NavigationProperty Name="OrderDetails12" Relationship="Self.FK_OrderDetails1_ToTable_3" FromRole="Product" ToRole="OrderDetails1" />
+          <NavigationProperty Name="OrderDetails13" Relationship="Self.FK_OrderDetails1_ToTable_4" FromRole="Product" ToRole="OrderDetails1" />
+          <NavigationProperty Name="SubCategory" Relationship="Self.FK_Product_ToTable" FromRole="Product" ToRole="SubCategory" />
+          <NavigationProperty Name="Reviews" Relationship="Self.FK_Review_ToTable_1" FromRole="Product" ToRole="Review" />
+        </EntityType>
+        <EntityType Name="Review">
+          <Key>
+            <PropertyRef Name="comment_id" />
+          </Key>
+          <Property Name="comment_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="comments" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="CustID" Type="Int32" />
+          <Property Name="ProdID" Type="Int32" />
+          <Property Name="Rating" Type="Int32" />
+          <Property Name="Date" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Product" Relationship="Self.FK_Review_ToTable_1" FromRole="Review" ToRole="Product" />
+          <NavigationProperty Name="UserDetail" Relationship="Self.FK_Review_ToTable" FromRole="Review" ToRole="UserDetail" />
+        </EntityType>
+        <EntityType Name="SubCategory">
+          <Key>
+            <PropertyRef Name="Sub_Category_id" />
+          </Key>
+          <Property Name="Sub_Category_id" Type="Int32" Nullable="false" />
+          <Property Name="Category_ID" Type="Int32" />
+          <Property Name="Sub_Category_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Sub_Category_Desc" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Category" Relationship="Self.FK_Table_ToTable" FromRole="SubCategory" ToRole="Category" />
+          <NavigationProperty Name="Products" Relationship="Self.FK_Product_ToTable" FromRole="SubCategory" ToRole="Product" />
+        </EntityType>
+        <EntityType Name="UserDetail">
+          <Key>
+            <PropertyRef Name="User_id" />
+          </Key>
+          <Property Name="User_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="User_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Confirm_pwd" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Address" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Contact_no" Type="Int64" />
+          <Property Name="Role" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="OrderDetails1" Relationship="Self.FK_OrderDetails1_ToTable" FromRole="UserDetail" ToRole="OrderDetails1" />
+          <NavigationProperty Name="Reviews" Relationship="Self.FK_Review_ToTable" FromRole="UserDetail" ToRole="Review" />
+        </EntityType>
+        <Association Name="FK_Cart1_ToTable">
+          <End Role="Product" Type="Self.Product" Multiplicity="0..1" />
+          <End Role="Cart1" Type="Self.Cart1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="Product_id" />
+            </Principal>
+            <Dependent Role="Cart1">
+              <PropertyRef Name="prodid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Table_ToTable">
+          <End Role="Category" Type="Self.Category" Multiplicity="0..1" />
+          <End Role="SubCategory" Type="Self.SubCategory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Category">
+              <PropertyRef Name="Category_id" />
+            </Principal>
+            <Dependent Role="SubCategory">
+              <PropertyRef Name="Category_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderDetails1_ToTable">
+          <End Role="UserDetail" Type="Self.UserDetail" Multiplicity="0..1" />
+          <End Role="OrderDetails1" Type="Self.OrderDetails1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserDetail">
+              <PropertyRef Name="User_id" />
+            </Principal>
+            <Dependent Role="OrderDetails1">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderDetails1_ToTable_1">
+          <End Role="Product" Type="Self.Product" Multiplicity="0..1" />
+          <End Role="OrderDetails1" Type="Self.OrderDetails1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="Product_id" />
+            </Principal>
+            <Dependent Role="OrderDetails1">
+              <PropertyRef Name="Product1ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderDetails1_ToTable_2">
+          <End Role="Product" Type="Self.Product" Multiplicity="0..1" />
+          <End Role="OrderDetails1" Type="Self.OrderDetails1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="Product_id" />
+            </Principal>
+            <Dependent Role="OrderDetails1">
+              <PropertyRef Name="Product2ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderDetails1_ToTable_3">
+          <End Role="Product" Type="Self.Product" Multiplicity="0..1" />
+          <End Role="OrderDetails1" Type="Self.OrderDetails1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="Product_id" />
+            </Principal>
+            <Dependent Role="OrderDetails1">
+              <PropertyRef Name="Product3ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderDetails1_ToTable_4">
+          <End Role="Product" Type="Self.Product" Multiplicity="0..1" />
+          <End Role="OrderDetails1" Type="Self.OrderDetails1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="Product_id" />
+            </Principal>
+            <Dependent Role="OrderDetails1">
+              <PropertyRef Name="Product4ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Product_ToTable">
+          <End Role="SubCategory" Type="Self.SubCategory" Multiplicity="0..1" />
+          <End Role="Product" Type="Self.Product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SubCategory">
+              <PropertyRef Name="Sub_Category_id" />
+            </Principal>
+            <Dependent Role="Product">
+              <PropertyRef Name="Sub_Category_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Review_ToTable_1">
+          <End Role="Product" Type="Self.Product" Multiplicity="0..1" />
+          <End Role="Review" Type="Self.Review" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="Product_id" />
+            </Principal>
+            <Dependent Role="Review">
+              <PropertyRef Name="ProdID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Review_ToTable">
+          <End Role="UserDetail" Type="Self.UserDetail" Multiplicity="0..1" />
+          <End Role="Review" Type="Self.Review" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserDetail">
+              <PropertyRef Name="User_id" />
+            </Principal>
+            <Dependent Role="Review">
+              <PropertyRef Name="CustID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="FlipkartEntities4" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Cart1" EntityType="Self.Cart1" />
+          <EntitySet Name="Categories" EntityType="Self.Category" />
+          <EntitySet Name="OrderDetails1" EntityType="Self.OrderDetails1" />
+          <EntitySet Name="Products" EntityType="Self.Product" />
+          <EntitySet Name="Reviews" EntityType="Self.Review" />
+          <EntitySet Name="SubCategories" EntityType="Self.SubCategory" />
+          <EntitySet Name="UserDetails" EntityType="Self.UserDetail" />
+          <AssociationSet Name="FK_Cart1_ToTable" Association="Self.FK_Cart1_ToTable">
+            <End Role="Product" EntitySet="Products" />
+            <End Role="Cart1" EntitySet="Cart1" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Table_ToTable" Association="Self.FK_Table_ToTable">
+            <End Role="Category" EntitySet="Categories" />
+            <End Role="SubCategory" EntitySet="SubCategories" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderDetails1_ToTable" Association="Self.FK_OrderDetails1_ToTable">
+            <End Role="UserDetail" EntitySet="UserDetails" />
+            <End Role="OrderDetails1" EntitySet="OrderDetails1" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderDetails1_ToTable_1" Association="Self.FK_OrderDetails1_ToTable_1">
+            <End Role="Product" EntitySet="Products" />
+            <End Role="OrderDetails1" EntitySet="OrderDetails1" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderDetails1_ToTable_2" Association="Self.FK_OrderDetails1_ToTable_2">
+            <End Role="Product" EntitySet="Products" />
+            <End Role="OrderDetails1" EntitySet="OrderDetails1" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderDetails1_ToTable_3" Association="Self.FK_OrderDetails1_ToTable_3">
+            <End Role="Product" EntitySet="Products" />
+            <End Role="OrderDetails1" EntitySet="OrderDetails1" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderDetails1_ToTable_4" Association="Self.FK_OrderDetails1_ToTable_4">
+            <End Role="Product" EntitySet="Products" />
+            <End Role="OrderDetails1" EntitySet="OrderDetails1" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Product_ToTable" Association="Self.FK_Product_ToTable">
+            <End Role="SubCategory" EntitySet="SubCategories" />
+            <End Role="Product" EntitySet="Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Review_ToTable_1" Association="Self.FK_Review_ToTable_1">
+            <End Role="Product" EntitySet="Products" />
+            <End Role="Review" EntitySet="Reviews" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Review_ToTable" Association="Self.FK_Review_ToTable">
+            <End Role="UserDetail" EntitySet="UserDetails" />
+            <End Role="Review" EntitySet="Reviews" />
+          </AssociationSet>
+          <FunctionImport Name="Search" EntitySet="Products" ReturnType="Collection(FlipkartModel.Product)">
+          <Parameter Name="Name" Mode="In" Type="String" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="Search_Result">
+          <Property Type="Int32" Name="Product_id" Nullable="false" />
+          <Property Type="Int32" Name="Sub_Category_ID" Nullable="true" />
+          <Property Type="String" Name="Brand_Name" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Product_Name" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Product_Desc" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Image_Path" Nullable="true" MaxLength="1000" />
+          <Property Type="Int32" Name="Available_Qty" Nullable="true" />
+          <Property Type="Double" Name="Discount" Nullable="true" />
+          <Property Type="Double" Name="Price" Nullable="true" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="FlipkartModelStoreContainer" CdmEntityContainer="FlipkartEntities4">
+          <EntitySetMapping Name="Cart1">
+            <EntityTypeMapping TypeName="FlipkartModel.Cart1">
+              <MappingFragment StoreEntitySet="Cart1">
+                <ScalarProperty Name="cart1_id" ColumnName="cart1_id" />
+                <ScalarProperty Name="prodName" ColumnName="prodName" />
+                <ScalarProperty Name="prodDesc" ColumnName="prodDesc" />
+                <ScalarProperty Name="imagepath" ColumnName="imagepath" />
+                <ScalarProperty Name="unit" ColumnName="unit" />
+                <ScalarProperty Name="discount" ColumnName="discount" />
+                <ScalarProperty Name="qty" ColumnName="qty" />
+                <ScalarProperty Name="bill" ColumnName="bill" />
+                <ScalarProperty Name="userid" ColumnName="userid" />
+                <ScalarProperty Name="prodid" ColumnName="prodid" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Categories">
+            <EntityTypeMapping TypeName="FlipkartModel.Category">
+              <MappingFragment StoreEntitySet="Category">
+                <ScalarProperty Name="Category_id" ColumnName="Category_id" />
+                <ScalarProperty Name="Category_Name" ColumnName="Category_Name" />
+                <ScalarProperty Name="Category_Desc" ColumnName="Category_Desc" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OrderDetails1">
+            <EntityTypeMapping TypeName="FlipkartModel.OrderDetails1">
+              <MappingFragment StoreEntitySet="OrderDetails1">
+                <ScalarProperty Name="Order_id" ColumnName="Order_id" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="Product1ID" ColumnName="Product1ID" />
+                <ScalarProperty Name="Product2ID" ColumnName="Product2ID" />
+                <ScalarProperty Name="Product3ID" ColumnName="Product3ID" />
+                <ScalarProperty Name="Product4ID" ColumnName="Product4ID" />
+                <ScalarProperty Name="Order_Amount" ColumnName="Order_Amount" />
+                <ScalarProperty Name="Order_date" ColumnName="Order_date" />
+                <ScalarProperty Name="Quantity1" ColumnName="Quantity1" />
+                <ScalarProperty Name="Quantity2" ColumnName="Quantity2" />
+                <ScalarProperty Name="Quantity3" ColumnName="Quantity3" />
+                <ScalarProperty Name="Quantity4" ColumnName="Quantity4" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Products">
+            <EntityTypeMapping TypeName="FlipkartModel.Product">
+              <MappingFragment StoreEntitySet="Product">
+                <ScalarProperty Name="Product_id" ColumnName="Product_id" />
+                <ScalarProperty Name="Sub_Category_ID" ColumnName="Sub_Category_ID" />
+                <ScalarProperty Name="Brand_Name" ColumnName="Brand_Name" />
+                <ScalarProperty Name="Product_Name" ColumnName="Product_Name" />
+                <ScalarProperty Name="Product_Desc" ColumnName="Product_Desc" />
+                <ScalarProperty Name="Image_Path" ColumnName="Image_Path" />
+                <ScalarProperty Name="Available_Qty" ColumnName="Available_Qty " />
+                <ScalarProperty Name="Discount" ColumnName="Discount" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Reviews">
+            <EntityTypeMapping TypeName="FlipkartModel.Review">
+              <MappingFragment StoreEntitySet="Review">
+                <ScalarProperty Name="comment_id" ColumnName="comment_id" />
+                <ScalarProperty Name="comments" ColumnName="comments" />
+                <ScalarProperty Name="CustID" ColumnName="CustID" />
+                <ScalarProperty Name="ProdID" ColumnName="ProdID" />
+                <ScalarProperty Name="Rating" ColumnName="Rating" />
+                <ScalarProperty Name="Date" ColumnName="Date" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SubCategories">
+            <EntityTypeMapping TypeName="FlipkartModel.SubCategory">
+              <MappingFragment StoreEntitySet="SubCategory">
+                <ScalarProperty Name="Sub_Category_id" ColumnName="Sub_Category_id" />
+                <ScalarProperty Name="Category_ID" ColumnName="Category_ID" />
+                <ScalarProperty Name="Sub_Category_Name" ColumnName="Sub_Category_Name" />
+                <ScalarProperty Name="Sub_Category_Desc" ColumnName="Sub_Category_Desc" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UserDetails">
+            <EntityTypeMapping TypeName="FlipkartModel.UserDetail">
+              <MappingFragment StoreEntitySet="UserDetail">
+                <ScalarProperty Name="User_id" ColumnName="User_id" />
+                <ScalarProperty Name="User_Name" ColumnName="User_Name" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="Confirm_pwd" ColumnName="Confirm_pwd" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="Contact_no" ColumnName="Contact_no" />
+                <ScalarProperty Name="Role" ColumnName="Role" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="Search" FunctionName="FlipkartModel.Store.Search">
+          </FunctionImportMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

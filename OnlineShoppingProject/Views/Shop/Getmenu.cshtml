@@ -1,0 +1,31 @@
+﻿<section>
+    <header class="header2">
+        <nav class="nav2">
+            <ul class="menu">
+                @foreach (var Category in Model)
+                {
+                    <li>
+                        <a href="#">@Category.Category_Name</a>
+                        <ul class="submenu">
+                            @foreach (var SubCategory in Category.SubCategories)
+                            {
+                                <li>
+                                    <a href="#">@SubCategory.Sub_Category_Name</a>
+                                    <ul class="submenu2">
+                                        @foreach (var product in SubCategory.Products)
+                                        {
+                                            <li>
+                                                <a href="~/Shop/ProductDetails?id=@product.Product_id">@product.Product_Name</a>
+                                            </li>
+                                        }
+                                    </ul>
+                                </li>
+                            }
+                        </ul>
+                    </li>
+                }
+            </ul>
+        </nav>
+    </header>
+</section>
+

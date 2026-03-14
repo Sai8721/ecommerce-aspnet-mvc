@@ -1,0 +1,49 @@
+﻿@model IEnumerable<OnlineShoppingProject.Product>
+
+@{
+    ViewBag.Title = "CustomerSearchProducts";
+    Layout = "~/Views/Shared/CustomerLayout.cshtml";
+}
+<head>
+    @*<link rel="stylesheet" href="~/StyleSheet1.css?ref=v1" />*@
+</head>
+<body style="background-color:whitesmoke">
+    @if (Model.Count() == 0)
+    {
+        <h3 style="color:black;">Item is not available!!</h3>
+    }
+    else
+    {
+        <div style="box-shadow: 0 0 0.5rem hsl(300, 40%, 5%); box-sizing: border-box;">
+            <table class="table" cellspacing="0" cellpadding="0" border="0">
+
+                @if (Model.Count() > 0)
+                {
+                    <tr>
+                        @foreach (var item in Model)
+                        {
+                            int mrp = (int)Convert.ToDouble(item.Price * 100 / (100 - item.Discount));
+                            string strMRP = String.Format("{0:#,##,###}", mrp);
+                            string price = String.Format("{0:#,##,###}", item.Price);
+                            <td style="border: none; border-collapse: collapse; width: 277px; overflow: hidden; display: inline-block;">
+                                <a href="ProductDetails_Customer?id=@item.Product_id" style="text-decoration: none; color: black; display: inline-block;">
+
+                                    <img src="@Url.Content(item.Image_Path)" style="height: 180px; width: 150px;" />
+                                    <br /><div style="color:darkgrey"><b>@Html.DisplayFor(modelItem => item.Brand_Name)</b></div>
+                                    @Html.DisplayFor(modelItem => item.Product_Name)
+                                    <br /><div>
+                                        <b style="color:limegreen">@Html.DisplayFor(modelItem => item.Discount)@Html.Label("% off")</b>
+                                        <strike>&#x20b9;@strMRP</strike>
+                                        <h6>&#x20b9;@price</h6>
+                                    </div>
+                                </a>
+                            </td>
+                        }
+
+                    </tr>
+                }
+
+            </table>
+        </div>
+    }
+    </body>

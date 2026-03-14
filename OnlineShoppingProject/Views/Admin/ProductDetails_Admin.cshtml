@@ -1,0 +1,54 @@
+﻿@model OnlineShoppingProject.Product
+
+@{
+    ViewBag.Title = "ProductDetails_Admin";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<head>
+    @*<link rel="stylesheet" href="~/StyleSheet1.css?ref=v2" />*@
+</head>
+<body >
+    <br/>
+    <div style="box-shadow: 0 0 0.5rem hsl(300, 40%, 5%);">
+        <table style="background-color:lightblue;border-collapse:collapse;border:none">
+            <tr>
+                <td >
+                    <img src="@Url.Content(Model.Image_Path)" style="height: 350px; width: 400px;" />
+                </td>
+                <td style="padding-left: 30px;background-color:lightblue">
+                    <dl class="dl-horizontal">
+                        <dd>
+                            <b style="color:darkgrey;">@Html.DisplayFor(model => model.Brand_Name)</b>
+                        </dd>
+                        <dd>
+                            @Html.DisplayFor(model => model.Product_Name)
+                        </dd>
+                        <dd>
+                            <b style="color: limegreen">Special price</b>
+                        </dd>
+                        <dd>
+                            @if (Model.Price > 0)
+                            {
+                                int mrp = (int)Convert.ToDouble(Model.Price * 100 / (100 - Model.Discount)); ;
+                                string strMRP = String.Format("{0:#,##,###}", mrp);
+                                string price = String.Format("{0:#,##,###}", Model.Price);
+                                <b style="font-size:30px">&#x20b9;@price</b>
+                                <strike>&#x20b9;@strMRP</strike>
+                                <b style="color:limegreen">@Html.DisplayFor(model => model.Discount)% off</b>
+                            }
+                        </dd>
+                        <dd>
+                            <b style="font-size: 20px">Product Details</b>
+                        </dd>
+                        <dd>
+                            @Html.DisplayFor(model => model.Product_Desc)
+                        </dd>
+                    </dl>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <br />
+
+</body>

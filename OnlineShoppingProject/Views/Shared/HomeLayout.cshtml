@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    
+    <meta name="viewport" content="width=device-width" />
+    <title>Home</title>
+    <link rel="stylesheet" href="~/StyleSheet1.css?ref=v1" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src='@Url.Content("~/Scripts/jquery-1.8.2.js")' type='text/javascript'></script>
+    <script src='@Url.Content("~/Scripts/jquery.validate.js")' type='text/javascript'>
+    </script>
+    <script src='@Url.Content("~/Scripts/jquery.validate.unobtrusive.js")' type='text/javascript'></script>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body style="background-color:lightcyan">
+    <section>
+        <header class="header1">
+            <nav class="nav1" , style="height:65px;">
+                <div class="container" style="padding:0;margin:0">
+
+                    @Html.Label("Blue Basket", new { style = "font-size:34px;" })<br />
+                    &emsp;&emsp;&emsp;&emsp;
+                    <div class="button" style="padding-top: 3px;">
+                        <button class="btn" onclick="location.href='@Url.Action("HomePage","Shop")'"><img id="imgc" alt="Home" src="@Url.Content("~/IMAGES/Home1.jpeg")" title="Home" width="35" height="30" /></button>
+                    </div>
+                    &emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;
+                    <div class="search-container">
+                        @{ Html.BeginForm("HomePage", "Shop", FormMethod.Post);
+                            <input type="text" style="border-radius: 2rem; width: 380px; padding-left: 10px;" name="txt1" class="search-input" placeholder="Search for products and more..." />
+                            <button type="submit" style="border-radius: 2rem;" class="search-button" onclick="location.href='@Url.Action("HomePage","Shop")'">
+                                <img id="imgc" alt="Logo" src="@Url.Content("~/IMAGES/search.png")"  width="23" height="23" />
+                            </button>
+                            Html.EndForm();
+                        }
+                    </div> &emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;
+                    <div class="button">
+                        <button class="btn" style="color:whitesmoke" onclick="location.href='@Url.Action("Login","Shop")'">Login & SignUp</button>
+                    </div>
+
+                </div>
+            </nav>
+        </header>
+
+    </section>
+    <div>
+        @{ Html.RenderAction("Getmenu", "Shop");}
+    </div>
+    <div class="container body-content">
+        @RenderBody()
+
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+
+</body>
+
+</html>

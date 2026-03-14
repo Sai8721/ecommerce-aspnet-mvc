@@ -1,0 +1,57 @@
+﻿@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/HomeLayout.cshtml";
+}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <title>Login</title>
+</head>
+<body style="background-color:whitesmoke">
+    <center>
+        <div class="center" style="background-color:lightblue; color:black; box-shadow: 0 0 0.5rem hsl(300, 40%, 5%); box-sizing: border-box; height:250px; width:350px">
+            @{ Html.BeginForm("Login", "Shop", FormMethod.Post);
+            <br/>
+                <h3 >Login</h3>
+                <table style="border-collapse: separate; border:none;border-spacing:7px;">
+                    <tr>
+                        <td><input id="txt1" name ="txt1" type="text" placeholder="User Name",onfocus = "this.placeholder=''", required = "" oninvalid = "this.setCustomValidity('Please enter Login Id')" oninput = "setCustomValidity('')" style="border: none;border-bottom: 1px solid gray;"/></td>
+                    </tr>
+                    
+                    <tr>
+                        <td><input id="txt2" name="txt2" type="password" placeholder="Password" ,onfocus="this.placeholder=''" , required="" oninvalid="this.setCustomValidity('Please enter Password')" oninput="setCustomValidity('')" style="border: none;border-bottom: 1px solid gray;" /></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            @Html.Label("Login As")
+
+                                                @Html.DropDownList("RoleList", new List<SelectListItem> {
+
+                                                    new SelectListItem{Text="Customer"},
+
+                                                    new SelectListItem{Text="Admin"} })
+
+                                            </td>
+                    </tr>
+                </table>
+                <h6 style="color:red;">@ViewBag.Message</h6>
+                <input type="Submit" value="Login" style="background-color:dodgerblue;color:black; width:100px;height:30px;border-radius:7px"/>
+                <br />
+
+                @Html.ActionLink("New User? SignUp", "Registration", "Shop")
+                <br/>
+                if(ViewBag.Register != "")
+                {
+                    @ViewBag.Register;
+                }
+                <br />
+                <br/><br/>
+                
+                Html.EndForm();
+            }
+
+        </div>
+    </center>
+</body>
+</html>

@@ -1,0 +1,66 @@
+﻿@model IEnumerable<OnlineShoppingProject.Category>
+
+@{
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Category Page</title>
+    <style>
+        tr:nth-child(odd) {
+            background-color:whitesmoke;
+        }
+
+        tr:nth-child(even) {
+            background-color:aliceblue;
+        }
+    </style>
+</head>
+<body>
+    <br/>
+    <div >
+        <table class="table">
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Category_id)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Category_Name)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Category_Desc)
+                </th>
+                <th></th>
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Category_id)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Category_Name)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Category_Desc)
+                    </td>
+                    <td>
+                        @Html.ActionLink("Edit", "updatecategory", new { id = item.Category_id }, new { @class = "btn btn-outline-secondary" })
+                        @Html.ActionLink("Delete", "Deletecategory", new { id = item.Category_id }, new { @class = "btn btn-outline-danger" })
+
+                    </td>
+                </tr>
+            }
+
+        </table>
+        @Html.ActionLink("Add Category", "AddCategory")
+        <br/><br/>
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,140 @@
+﻿@model IEnumerable<OnlineShoppingProject.Cart1>
+
+
+
+
+
+@{
+    ViewBag.Title = "Cart4";
+    Layout = "~/Views/Shared/CustomerLayout.cshtml";
+}
+<div>
+    <h5>Deliver to : @TempData["address"]</h5>
+
+
+
+
+
+</div>
+<div style="box-shadow: 0 0 0.5rem hsl(300, 40%, 5%);">
+    <table id="myTable" class="table" style="table-layout: fixed; border-collapse: collapse;">
+
+
+
+
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td style="width:0%;">
+                    <a href="ProductDetails_Customer?id=@item.Product.Product_id" style="text-decoration: none; color: black; display: inline-block;">
+                        <img src="@Url.Content(item.Product.Image_Path)" style="height:130px;width:90px;" /><br /><br />
+                    </a>
+                </td>
+                <td>
+                <td colspan="2" style="word-wrap: break-word">
+                    <dl class="dl-horizontal">
+                        <dd>
+                            <b style="color:darkgrey">@Html.DisplayFor(modelItem => item.Product.Brand_Name)</b>
+                        </dd>
+                        <dd>
+                            @Html.DisplayFor(modelItem => item.Product.Product_Name)
+                        </dd>
+                        <dd>
+                            @if (item.Product.Price > 0)
+                            {
+                                int mrp = (int)Convert.ToDouble(item.Product.Price * 100 / (100 - item.Product.Discount) * item.qty);
+                                string strMRP = String.Format("{0:##,##,###}", mrp);
+                                string price = String.Format("{0:##,##,###}", item.Product.Price * item.qty);
+                                <b style="font-size:large">&#x20b9;@price</b>
+                                <strike>&#x20b9;@strMRP</strike>
+                                <b style="color:limegreen">@Html.DisplayFor(modelItem => item.Product.Discount)@Html.Label("% off")</b>
+
+                                @Html.Label("Qty:") @Html.DisplayFor(modelItem => item.qty);
+                                <br />
+                                <h6>Delivery by @DateTime.Now.AddDays(4).ToString("ddd") @DateTime.Now.AddDays(4).ToString("MMMM") @DateTime.Now.AddDays(4).Date.ToString("dd")@Html.Label(" |Free Delivery") <strike>&#x20b9;40</strike></h6>
+                            }
+                        </dd>
+                    </dl>
+                </td>
+
+
+
+
+
+            </tr>
+
+
+
+
+
+        }
+
+
+
+
+
+    </table>
+
+
+
+
+
+</div>
+<br />
+
+<table>
+    <tr>
+        <td >
+            <b>Actual Amount:</b>
+        </td>
+        <td>
+            @if ((int)TempData["actual"] > 0)
+            {
+                string total = String.Format("{0:##,##,###}", @TempData["actual"]);
+                <b>&#x20b9;@total</b>
+            }
+        </td>
+
+    </tr>
+    <tr>
+        <td>
+            <b>Discount:</b>
+        </td>
+        <td>
+            @if ((int)TempData["discount"] > 0)
+            {
+                string total = String.Format("{0:##,##,###}", @TempData["discount"]);
+                <strike>
+                    <b>&#x20b9;@total</b>
+                </strike>
+            }
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <b> Shipment Fee:</b>
+        </td>
+        <td>
+            <strike><b>&#x20b9;40</b></strike>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <b>Amount to be paid:</b>
+        </td>
+        <td>
+            @if ((int)TempData["total"] > 0)
+            {
+                string total = String.Format("{0:##,##,###}", @TempData["total"]);
+                <b>&#x20b9;@total</b>
+            }
+        </td>
+    </tr>
+</table>
+<br />
+@using (Html.BeginForm("delete", "Shop", FormMethod.Post))
+{
+    <button type="submit" style="font-size:20px;height: 50px; width: 200px; border-radius:5px; background-color: tomato; color: white; border: none ">Continue</button>
+}
+<br />

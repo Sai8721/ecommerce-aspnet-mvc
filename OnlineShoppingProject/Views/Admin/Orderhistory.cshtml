@@ -1,0 +1,106 @@
+﻿@model IEnumerable<OnlineShoppingProject.OrderDetails1>
+
+@{
+    ViewBag.Title = "Orderhistory";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+<head>
+    <style>
+        tr:nth-child(odd) {
+            background-color: whitesmoke;
+        }
+
+        tr:nth-child(even) {
+            background-color: aliceblue;
+        }
+    </style>
+</head>
+<br/>
+<h3>Order Details</h3>
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Order_id)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.UserID)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Product1ID)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Quantity1)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Product2ID)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Quantity2)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Product3ID)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Quantity3)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Product4ID)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Quantity4)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Order_Amount)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Order_date)
+        </th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Order_id)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.UserID)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Product1ID)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Quantity1)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Product2ID)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Quantity2)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Product3ID)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Quantity3)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Product4ID)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Quantity4)
+        </td>
+        <td>
+            @if (item.Order_Amount > 0)
+            {
+                string amt = String.Format("{0:#,##,###}", item.Order_Amount);
+                <h6>&#x20b9;@amt</h6>
+            }
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Order_date)
+        </td>
+    </tr>
+}
+
+</table>

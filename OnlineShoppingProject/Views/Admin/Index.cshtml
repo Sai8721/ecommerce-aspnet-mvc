@@ -1,0 +1,82 @@
+﻿@model IEnumerable<OnlineShoppingProject.Product>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Product_id)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Sub_Category_ID)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Brand_Name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Product_Name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Product_Desc)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Image_Path)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Available_Qty)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Discount)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Price)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Product_id)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Sub_Category_ID)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Brand_Name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Product_Name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Product_Desc)
+        </td>
+        <td>
+            @*@Html.DisplayFor(modelItem => item.Image_Path)*@
+            <img src="@Url.Content(item.Image_Path)" style="height:120px;width:120px" />
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Available_Qty)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Discount)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Price)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+            @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
+            @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+        </td>
+    </tr>
+}
+
+</table>

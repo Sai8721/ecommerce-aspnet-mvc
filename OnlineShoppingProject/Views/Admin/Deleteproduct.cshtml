@@ -1,0 +1,113 @@
+﻿@model OnlineShoppingProject.Product
+
+@{
+    Layout = "/Views/Shared/AdminLayout.cshtml";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Deleteproduct</title>
+   
+</head>
+<body >
+    <div>
+        <h3>Are you sure you want to delete this?</h3>
+
+        <h4>Product</h4>
+        <hr />
+        <dl class="dl-horizontal">
+            <dt>
+                @Html.DisplayNameFor(model => model.Product_id)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Product_id)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.SubCategory.Sub_Category_Name)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.SubCategory.Sub_Category_Name)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.Brand_Name)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Brand_Name)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.Product_Name)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Product_Name)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.Product_Desc)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Product_Desc)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.Image_Path)
+            </dt>
+
+            <dd>
+                <img src="@Url.Content(Model.Image_Path)" style="height: 50px; width: 40px;" />
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.Available_Qty)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Available_Qty)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.Discount)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Discount)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.Price)
+            </dt>
+
+            <dd>
+                @if (Model.Price > 0)
+                {
+                    string price = String.Format("{0:#,##,###}", Model.Price);
+                    <h6>&#x20b9;@price</h6>
+                }
+
+            </dd>
+
+        </dl>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-actions no-color">
+                <input type="submit" value="Delete" class="btn btn-outline-danger" /> |
+                @Html.ActionLink("Back to List", "productlist")
+            </div>
+        }
+    </div>
+    <br />
+</body>
+</html>

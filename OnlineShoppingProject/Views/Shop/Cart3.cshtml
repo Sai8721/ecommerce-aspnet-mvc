@@ -1,0 +1,121 @@
+﻿@model IEnumerable<OnlineShoppingProject.Cart1>
+
+
+
+@{
+    ViewBag.Title = "Cart3";
+    Layout = "~/Views/Shared/CustomerLayout.cshtml";
+}
+@if (Model.Count() == 0)
+{
+    <h3>Cart is empty. Add items!! </h3>
+
+}
+else
+{
+    if (TempData["msg"] != null)
+    {
+        <div class="alert alert-success">
+            <a href="#" class="close" data-dismiss="alert" aria-label="close" onclick="window.location.href = document.referrer;">&times;</a>
+            <strong>@TempData["msg"]</strong>
+
+
+
+
+        </div>
+
+
+
+    }
+    <div style="box-shadow: 0 0 0.5rem hsl(300, 40%, 5%);">
+
+
+
+        <table id="myTable" class="table" style="table-layout: fixed; border-collapse: collapse;">
+
+
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td style="width:0%;">
+                        @*<a href="ProductDetails?id=@item.Product.Product_id" style="text-decoration: none; color: black; display: inline-block;">*@
+                        <img src="@Url.Content(item.Product.Image_Path)" style="height:150px;width:100px;" /><br /><br />
+
+
+
+                        <div>
+                            <form action="@Url.Action("UpdateQuantity", "Shop")" method="post">
+                                @Html.Hidden("cartId", item.cart1_id)
+                                @Html.Hidden("productId", item.prodid)
+                                Qty<input type="number" min="1" max="2000" name="quantity" value="@item.qty" onchange="this.form.submit()" style="border:solid;" />
+
+
+
+
+                            </form>
+                        </div>
+
+
+
+                        @*</a>*@
+                    </td>
+                    <td>
+                    <td colspan="2" style="word-wrap: break-word">
+                        <dl class="dl-horizontal">
+                            <dd>
+                                <b style="color:darkgrey">@Html.DisplayFor(modelItem => item.Product.Brand_Name)</b>
+                            </dd>
+                            <dd>
+                                @Html.DisplayFor(modelItem => item.Product.Product_Name)
+                            </dd>
+                            <dd>
+                                @if (item.Product.Price > 0)
+                                {
+                                    int mrp = (int)Convert.ToDouble(item.Product.Price * 100 / (100 - item.Product.Discount) * item.qty);
+                                    string strMRP = String.Format("{0:##,##,###}", mrp);
+                                    string price = String.Format("{0:##,##,###}", item.Product.Price * item.qty);
+                                    <b style="font-size:large">&#x20b9;@price</b>
+                                    <strike>&#x20b9;@strMRP</strike>
+                                    <b style="color:limegreen">@Html.DisplayFor(modelItem => item.Product.Discount)@Html.Label("% off")</b>
+                                }
+                            </dd>
+                            <dd>
+                                @Html.DisplayFor(modelItem => item.Product.Product_Desc)
+                            </dd>
+                            <dd>
+                                @*<button data-id="@item.Product.Product_id" style="border:none;outline:none;background:none;font-size:medium" onclick="RemoveProduct(this)"><b>REMOVE</b></button>*@
+                                <form action="@Url.Action("RemoveFromCart", "Shop")" method="post">
+                                    @Html.Hidden("cartId", item.cart1_id)
+                                    @Html.Hidden("productId", item.prodid)
+                                    <input type="submit" value="Remove" class="btn btn-danger" />
+
+
+
+                                </form>
+
+
+
+                            </dd>
+                        </dl>
+                    </td>
+                    <td>
+                        Delivery by @DateTime.Now.AddDays(4).ToString("ddd") @DateTime.Now.AddDays(4).ToString("MMMM") @DateTime.Now.AddDays(4).Date.ToString("dd")@Html.Label(" |Free") <strike>&#x20b9;40</strike>
+                    </td>
+                </tr>
+            }
+
+
+
+        </table>
+    </div>
+
+
+
+
+    using (Html.BeginForm("delete", "Shop", FormMethod.Post))
+    {
+        @Html.ActionLink("Checkout", "Cart4", "Shop", new { @class = "btn btn-primary", style = "font-size:22px;height: 50px; width: 250px; background-color: tomato; color: white; border: none " })
+    }
+    <br />
+}

@@ -1,0 +1,471 @@
+﻿html, body {
+    height: 100%;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family:sans-serif;
+    
+}
+.k-confirm .k-window-titlebar::before {
+    content: 'Confirmation';
+}
+
+.k-confirm .k-window-titlebar .k-dialog-title {
+    visibility: collapse;
+}
+ul {
+    list-style: none;
+}
+
+body {
+    font-size: 13px;
+    line-height: 1.6;
+    background-color: lightcyan;
+    color: white;
+    /*font-family: Arial;*/
+}
+
+
+/*First Layout*/
+
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    outline: none;
+    border: none;
+}
+
+.header1 {
+    background-color: black;
+    padding: 0;
+    font-family: sans-serif;
+    color: white;
+}
+
+.body1 {
+    /*font-family: Calibri;*/
+    background-color: hsl(252, 30%, 95%);
+    color:white;
+    overflow: hidden;
+}
+
+.container {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.nav1 {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0.6rem 0;
+    position: page;
+    display: flex;
+    top: 0;
+    color: white;
+    justify-content: center;
+    align-items: center;
+}
+
+    .nav1 .container {
+        display: flex;
+        align-items: flex-start;
+        /*justify-content: space-between;*/
+        color: white;
+    }
+
+/*.search-bar {
+    background-color: hsl(252, 30%, 95%);
+    border-radius: 1.5rem;
+    padding: 0.6rem 1rem;
+    width: 400px;
+}*/
+
+    /*.search-bar input[type="search"] {
+        background: transparent;
+        width: 400px;
+        margin-left: 1rem;
+        font-size: 0.9rem;
+        color: hsl(252, 30%, 17%)
+    }*/
+
+    .nav1 .button {
+        display: block;
+        align-items: center;
+        /*gap: 0.5rem;*/
+        color: white;
+    }
+
+.btn {
+    display: inline-block;
+    padding: 0.6rem 2rem;
+    font-weight: 500;
+    border-radius: 2rem;
+    cursor: pointer;
+    color: white;
+    /*background-color:black;*/
+    transition: all 300ms ease;
+}
+
+    .btn:hover {
+        opacity: 0.8;
+    }
+
+.btn1 {
+    display:inline-block;
+    padding: 0.6rem 2rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: white;
+    /*background-color: black;*/
+    border:solid;
+}
+
+    .btn1:hover {
+        opacity: 0.8;
+    }
+
+.link {
+    display: inline-block;
+    padding: 0.6rem 2rem;
+    font-weight: 500;
+    align-items: center;
+    border-radius: 2rem;
+    cursor: pointer;
+    /*color: black;*/
+    background-color: hsl(252, 75%, 60%);
+    transition: all 300ms ease;
+}
+
+    .link:hover {
+        opacity: 0.8;
+    }
+
+
+.search-container {
+    width: 300px;
+    height: 40px;
+    position: relative;
+    border-radius: 1.5rem;
+    /*padding-top:5px;*/
+}
+
+.search-input {
+    width: 265px;
+    height: 40px;
+    display: block;
+    border: none;
+    outline: none;
+    margin-left: 1rem;
+    /*box-sizing: content-box;*/
+    border-style: solid;
+    border-color:black;
+}
+
+.search-button {
+    position: absolute;
+    right: 3.5px;
+    top: 2px;
+    width: 35px;
+    height: 36px;
+    outline: none;
+    border: none;
+    /*padding-top: 7px;*/
+}
+table, td {
+    border: 1px solid white;
+    border-collapse: separate;
+}
+
+td {
+    background-color: whitesmoke;
+    color:black;
+    font-size:medium;
+}
+.number{
+    border:solid;
+}
+/*Nav*/
+.header2 {
+    background-color: lightcyan;
+    padding: 0;
+    height:60px;
+}
+
+.nav2 {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: medium;
+    height: 60px;
+}
+
+.menu > li, .menu > a {
+    display: inline-block;
+}
+
+.menu li {
+    position: relative;
+}
+
+.menu a {
+    text-decoration: none;
+   
+    color: black;
+    display: block;
+    padding: 10px 1.5rem;
+    transition: background-color .22s ease, color .22s ease;
+}
+
+    .menu a:hover {
+        background-color: #f34949;
+        color: #fff;
+    }
+
+/*submenu level1*/
+
+.submenu {
+    position: absolute;
+    padding: 0;
+    background-color: white;
+    width: 140px;
+    left: 0;
+    display: none;
+}
+
+/*submenu level 2*/
+.submenu2 {
+    position: absolute;
+    padding: 0;
+    left: 100%;
+    width: 140px;
+    top: 0;
+    background-color: white;
+    display: none;
+}
+
+/*show menu on hover*/
+
+.menu li:hover .submenu {
+    display: block;
+    animation: slideup .5s ease;
+}
+
+.submenu li:hover > .submenu2 {
+    display: block;
+    animation: slideleft .5s ease;
+}
+
+/*Animations*/
+
+
+@keyframes slideup {
+    0% {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes slideleft {
+    0% {
+        opacity: 0;
+        transform: translateX(18px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: none;
+    }
+}
+.slider-frame {
+    overflow: hidden;
+    height: 500px;
+    width: 100%;
+    bottom: 0px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    z-index: -1;
+}
+
+
+
+/*---------- SLIDE ANIMATION --------------*/
+
+
+
+
+@keyframes slide_animation {
+    0% {
+        left: 0px;
+    }
+
+
+
+    10% {
+        left: 0px;
+    }
+
+
+
+    20% {
+        left: 1200px;
+    }
+
+
+
+    30% {
+        left: 1200px;
+    }
+
+
+
+    40% {
+        left: 2400px;
+    }
+
+
+
+    50% {
+        left: 2400px;
+    }
+
+
+
+    60% {
+        left: 1200px;
+    }
+
+
+
+    70% {
+        left: 1200px;
+    }
+
+
+
+    80% {
+        left: 0px;
+    }
+
+
+
+    90% {
+        left: 0px;
+    }
+
+
+
+    100% {
+        left: 0px;
+    }
+}
+
+
+
+@-webkit-keyframes slide_animation {
+    0% {
+        left: 0px;
+    }
+
+
+
+    10% {
+        left: 0px;
+    }
+
+
+
+    20% {
+        left: 1200px;
+    }
+
+
+
+    30% {
+        left: 1200px;
+    }
+
+
+
+    40% {
+        left: 2400px;
+    }
+
+
+
+    50% {
+        left: 2400px;
+    }
+
+
+
+    60% {
+        left: 1200px;
+    }
+
+
+
+    70% {
+        left: 1200px;
+    }
+
+
+
+    80% {
+        left: 0px;
+    }
+
+
+
+    90% {
+        left: 0px;
+    }
+
+
+
+    100% {
+        left: 0px;
+    }
+}
+
+
+
+.slide-images {
+    width: 3800px;
+    height: 800px;
+    margin: 0 0 0 -2400px;
+    position: relative;
+    -webkit-animation-name: slide_animation;
+    animation-name: slide_animation;
+    -webkit-animation-duration: 33s;
+    animation-duration: 33s;
+    -webkit-animation-iteration-count: infinite;
+    animation-iteration-count: infinite;
+    -webkit-animation-direction: alternate;
+    animation-direction: alternate;
+    -webkit-animation-play-state: running;
+    animation-play-state: running;
+    z-index: -1;
+}
+
+
+
+.img-container {
+    height: 800px;
+    width: 1200px;
+    position: relative;
+    float: left;
+    z-index: -1;
+}
